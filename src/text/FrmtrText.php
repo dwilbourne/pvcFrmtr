@@ -8,13 +8,14 @@ declare(strict_types=1);
 
 namespace pvc\frmtr\text;
 
-use pvc\frmtr\Frmtr;
+use pvc\frmtr\FrmtrAbstract;
 
 /**
  * Class FrmtrText
- * @extends Frmtr<string>
+ *
+ * @extends FrmtrAbstract<string>
  */
-class FrmtrText extends Frmtr
+class FrmtrText extends FrmtrAbstract
 {
     /**
      * format
@@ -23,6 +24,6 @@ class FrmtrText extends Frmtr
      */
     public function format($value): string
     {
-        return (string)$value;
+        return $value;
     }
 }

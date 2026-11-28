@@ -7,11 +7,11 @@ declare (strict_types=1);
 
 namespace pvcTests\frmtr\text;
 
-use PHPUnit\Framework\Attributes\CoversMethod;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use pvc\frmtr\text\FrmtrText;
 
-
+#[CoversClass(FrmtrText::class)]
 class FrmtrTextTest extends TestCase
 {
     protected FrmtrText $formatter;
@@ -24,7 +24,6 @@ class FrmtrTextTest extends TestCase
     /**
      * testFormat
      */
-    #[CoversMethod(FrmtrText::class, 'format')]
     public function testFormat(): void
     {
         $testValue = 'some string';

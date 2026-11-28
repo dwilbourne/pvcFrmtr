@@ -9,21 +9,22 @@ declare(strict_types=1);
 namespace pvcTests\frmtr\numeric;
 
 use NumberFormatter;
-use PHPUnit\Framework\Attributes\CoversMethod;
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use pvc\frmtr\err\InvalidMinMaxFractionalDigitException;
+use pvc\frmtr\err\FrmtrException;
 use pvc\frmtr\numeric\FrmtrFloat;
-use pvc\frmtr\numeric\FrmtrNumber;
 use pvc\interfaces\intl\LocaleInterface;
 use pvc\interfaces\struct\range\RangeInterface;
 
+#[CoversClass(FrmtrFloat::class)]
 class FrmtrFloatTest extends TestCase
 {
     /**
-     * @var RangeInterface<int>|MockObject
+     * @var RangeInterface<int>&MockObject
      */
-    protected MockObject $range;
+    protected RangeInterface&MockObject $range;
 
     protected FrmtrFloat $formatter;
 
@@ -32,7 +33,7 @@ class FrmtrFloatTest extends TestCase
         $this->range = $this->createMock(RangeInterface::class);
         $this->formatter = new FrmtrFloat($this->range);
 
-        $mockLocale = $this->createMock(LocaleInterface::class);
+        $mockLocale = $this->createStub(LocaleInterface::class);
         $mockLocale->method('__toString')->willReturn('en_US');
         $this->formatter->setLocale($mockLocale);
     }
@@ -40,7 +41,6 @@ class FrmtrFloatTest extends TestCase
     /**
      * testConstructAndDefaults
      */
-    #[CoversMethod(FrmtrFloat::class, '__construct')]
     public function testConstructAndDefaults(): void
     {
         $this->range->expects($this->once())->method('setRange')->with(0, 3);
@@ -49,32 +49,36 @@ class FrmtrFloatTest extends TestCase
 
     /**
      * testSetFractionalDigitsThrowsExceptionWithNegativeMinArgument
-     * @throws InvalidMinMaxFractionalDigitException
+     *
+     * @throws FrmtrException
      */
-    #[CoversMethod(FrmtrFloat::class, 'setFractionalDigits')]
+    #[AllowMockObjectsWithoutExpectations]
     public function testSetFractionalDigitsThrowsExceptionWithNegativeMinArgument(): void
     {
-        self::expectException(InvalidMinMaxFractionalDigitException::class);
+        self::expectException(FrmtrException::class);
+        /** @phpstan-ignore-next-line  */
         $this->formatter->setFractionalDigits(-2, 5);
     }
 
     /**
      * testSetFractionalDigitsThrowsExceptionWithNegativeMaxArgument
-     * @throws InvalidMinMaxFractionalDigitException
+     *
+     * @throws FrmtrException
      */
-    #[CoversMethod(FrmtrFloat::class, 'setFractionalDigits')]
-    public function testSetFractionalDigitsThrowsExceptionWithNegativeMaxArgument(): void
+    #[AllowMockObjectsWithoutExpectations]
+    public function testSetFractionalDigitsThrowsExceptionWithNegativeMaxArgument(
+    ): void
     {
-        self::expectException(InvalidMinMaxFractionalDigitException::class);
+        self::expectException(FrmtrException::class);
+        /** @phpstan-ignore-next-line  */
         $this->formatter->setFractionalDigits(2, -5);
     }
 
     /**
      * testSetGetFractionalDigits
-     * @throws InvalidMinMaxFractionalDigitException
+     *
+     * @throws FrmtrException
      */
-    #[CoversMethod(FrmtrFloat::class, 'setFractionalDigits')]
-    #[CoversMethod(FrmtrFloat::class, 'getFractionalDigits')]
     public function testSetGetFractionalDigits(): void
     {
         $min = 2;
@@ -87,10 +91,7 @@ class FrmtrFloatTest extends TestCase
     /**
      * @function testFormat
      */
-    #[CoversMethod(FrmtrNumber::class, 'createFormatter')]
-    #[CoversMethod(FrmtrNumber::class, 'format')]
-    #[CoversMethod(FrmtrFloat::class, 'createFormatter')]
-    #[CoversMethod(FrmtrFloat::class, 'format')]
+    #[AllowMockObjectsWithoutExpectations]
     public function testFormat(): void
     {
         $this->range->method('getRange')->willReturn([3, 5]);

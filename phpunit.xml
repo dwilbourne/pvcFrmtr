@@ -3,17 +3,14 @@
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         colors="true"
         bootstrap="vendor/autoload.php"
-        xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/10.5/phpunit.xsd"
-        displayDetailsOnPhpunitDeprecations="true">
-
-    <source restrictDeprecations="true"
-            restrictNotices="true"
-            restrictWarnings="true">
+        xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/12.5/phpunit.xsd"
+        displayDetailsOnPhpunitDeprecations="true"
+        displayDetailsOnPhpunitNotices="true">
+    <source restrictNotices="true" restrictWarnings="true" ignoreIndirectDeprecations="true">
         <include>
             <directory>src*</directory>
         </include>
     </source>
-
     <testsuites>
         <testsuite name="src_tests">
             <directory>tests*</directory>
@@ -21,5 +18,4 @@
             <exclude>tests/date_time/FrmtrDateTimeTest.php</exclude>
         </testsuite>
     </testsuites>
-
 </phpunit>

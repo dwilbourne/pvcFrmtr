@@ -6,13 +6,13 @@
 
 namespace pvcTests\frmtr\numeric;
 
-use PHPUnit\Framework\Attributes\CoversMethod;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use pvc\frmtr\numeric\FrmtrCurrency;
-use pvc\frmtr\numeric\FrmtrNumber;
 use pvc\interfaces\intl\LocaleInterface;
 
+#[CoversClass(FrmtrCurrency::class)]
 class FrmtrCurrencyTest extends TestCase
 {
     protected FrmtrCurrency $frmtr;
@@ -20,7 +20,7 @@ class FrmtrCurrencyTest extends TestCase
     public function setUp() : void
     {
         $this->frmtr = new FrmtrCurrency();
-        $locale = $this->createMock(LocaleInterface::class);
+        $locale = $this->createStub(LocaleInterface::class);
         $locale->method('__toString')->willReturn('en_US');
         $this->frmtr->setLocale($locale);
     }
@@ -31,10 +31,6 @@ class FrmtrCurrencyTest extends TestCase
      * @param string $expectedValue
      * @param string $comment
      */
-    #[CoversMethod(FrmtrNumber::class, 'createFormatter')]
-    #[CoversMethod(FrmtrNumber::class, 'format')]
-    #[CoversMethod(FrmtrCurrency::class, 'createFormatter')]
-    #[CoversMethod(FrmtrCurrency::class, 'format')]
     #[DataProvider('numberProvider')]
     public function testFormat(float $value, string $expectedValue, string $comment): void
     {
@@ -43,7 +39,7 @@ class FrmtrCurrencyTest extends TestCase
 
     /**
      * @function numberProvider
-     * @return array
+     * @return array<array<mixed>>
      *
      * This test data is specific to the locale for the United States
      */

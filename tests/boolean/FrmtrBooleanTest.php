@@ -7,13 +7,17 @@ declare(strict_types=1);
 
 namespace pvcTests\frmtr\boolean;
 
-use PHPUnit\Framework\Attributes\CoversMethod;
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use pvc\frmtr\boolean\FrmtrBoolean;
+use pvc\frmtr\FrmtrAbstract;
 use pvc\interfaces\frmtr\msg\FrmtrMsgInterface;
 use pvc\interfaces\msg\MsgInterface;
 
+#[CoversClass(FrmtrBoolean::class)]
+#[CoversClass(FrmtrAbstract::class)]
 class FrmtrBooleanTest extends TestCase
 {
     protected MockObject $msg;
@@ -21,6 +25,8 @@ class FrmtrBooleanTest extends TestCase
     protected MockObject $msgFormatter;
 
     protected FrmtrBoolean $boolFormatter;
+
+    protected string $msgDomain = 'formatter';
 
     public function setUp() : void
     {
@@ -32,7 +38,7 @@ class FrmtrBooleanTest extends TestCase
     /**
      * testConstruct
      */
-    #[CoversMethod(FrmtrBoolean::class, '__construct')]
+    #[AllowMockObjectsWithoutExpectations]
     public function testConstruct(): void
     {
         self::assertInstanceOf(FrmtrBoolean::class, $this->boolFormatter);
@@ -41,29 +47,39 @@ class FrmtrBooleanTest extends TestCase
     /**
      * testSetGetFormat
      */
-    #[CoversMethod(FrmtrBoolean::class, 'setFormat')]
-    #[CoversMethod(FrmtrBoolean::class, 'getFormat')]
-
     public function testSetGetFormat() : void
     {
-        $format = '1';
+        $msgId = $format = 'yes_no';
+        $value = true;
+        $result = 'yes';
         $this->boolFormatter->setFormat($format);
-        self::assertEquals($format, $this->boolFormatter->getFormat());
+        $this->msg->expects($this->once())->method('setContent')->with(
+            $this->msgDomain,
+            $msgId,
+            ['true_false' => $value]
+        );
+        $this->msgFormatter->expects($this->once())->method('format')->with(
+            $this->msg
+        )->willReturn($result);
+        self::assertEquals($result, $this->boolFormatter->format($value));
     }
 
     /**
      * testFormat
      */
-    #[CoversMethod(FrmtrBoolean::class, 'format')]
     public function testFormat() : void
     {
-        $format = 'yes';
         $value = true;
+        $format = 'yes';
 
-        $parameters = ['true_false' => ($value ? 'true' : 'false')];
+        $parameters = ['true_false' => 'true'];
+        $this->msg->expects($this->once())->method('setContent')->with(
+            'formatter',
+            $format,
+            $parameters
+        );
         $this->boolFormatter->setFormat($format);
 
-        $this->msg->expects($this->once())->method('setContent')->with('formatter', $format, $parameters);
         $this->msgFormatter->expects($this->once())->method('format')->with($this->msg);
         $this->boolFormatter->format($value);
     }

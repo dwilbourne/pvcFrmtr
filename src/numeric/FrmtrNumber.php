@@ -9,14 +9,20 @@ declare(strict_types=1);
 namespace pvc\frmtr\numeric;
 
 use NumberFormatter;
-use pvc\frmtr\err\InvalidRoundingModeException;
-use pvc\frmtr\Frmtr;
+use pvc\frmtr\err\FrmtrException;
+use pvc\frmtr\err\FrmtrExceptionCode;
+use pvc\frmtr\FrmtrAbstract;
+use pvc\interfaces\frmtr\numeric\FrmtrNumberInterface;
+use pvc\interfaces\html\attribute\DataType;
+use pvc\interfaces\intl\LocaleInterface;
+use pvc\intl\Locale;
 
 /**
  * Class FrmtrNumber
- * @extends Frmtr<float|int>
+ *
+ * @extends FrmtrAbstract<int|float>
  */
-abstract class FrmtrNumber extends Frmtr
+abstract class FrmtrNumber extends FrmtrAbstract implements FrmtrNumberInterface
 {
     /**
      * @var array<int>
@@ -38,6 +44,16 @@ abstract class FrmtrNumber extends Frmtr
     protected int $roundingMode = NumberFormatter::ROUND_HALFUP;
 
     protected bool $useGroupingSeparator = true;
+
+    public function __construct(?LocaleInterface $locale = null)
+    {
+        /**
+         * new locales are initialized with the default locale if none is
+         * provided in the constructor
+         */
+        $locale = $locale ?: new Locale();
+        $this->setLocale($locale);
+    }
 
     /**
      * @param bool $useGroupingSeparator
@@ -68,7 +84,10 @@ abstract class FrmtrNumber extends Frmtr
      */
     protected function createFormatter(): NumberFormatter
     {
-        $formatter = new NumberFormatter((string)$this->getLocale(), NumberFormatter::DECIMAL);
+        $formatter = new NumberFormatter(
+            (string)$this->locale,
+            NumberFormatter::DECIMAL
+        );
         $formatter->setAttribute(
             NumberFormatter::GROUPING_USED,
             ($this->useGroupingSeparator() !== 0 ? 1 : 0)
@@ -97,13 +116,16 @@ abstract class FrmtrNumber extends Frmtr
 
     /**
      * setRoundingMode
+     *
      * @param int $roundingMode
-     * @throws InvalidRoundingModeException
+     *
+     * @throws FrmtrException
      */
     public function setRoundingMode(int $roundingMode): void
     {
         if (!in_array($roundingMode, $this->validRoundingModes)) {
-            throw new InvalidRoundingModeException();
+            throw new FrmtrException(
+                FrmtrExceptionCode::InvalidRoundingModeException);
         }
         $this->roundingMode = $roundingMode;
     }

@@ -21,14 +21,15 @@
 	},
 	"minimum-stability": "dev",
 	"require": {
-		"pvc/interfaces": "*",
-		"pvc/err": "*",
-		"ext-intl": "*"
+		"ext-intl": "*",
+		"pvc/interfaces": "dev-master",
+		"pvc/err": "dev-master",
+		"pvc/intl": "dev-master",
+		"pvc/msg": "dev-master"
 	},
 	"require-dev": {
-		"phpunit/phpunit": "^10",
+		"phpunit/phpunit": "^12",
 		"phpstan/phpstan": "^2",
-		"rector/rector": "^2",
-		"pvc/testing-traits": "*"
+		"rector/rector": "^2"
 	}
 }

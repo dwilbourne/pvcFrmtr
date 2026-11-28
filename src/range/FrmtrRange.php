@@ -8,7 +8,7 @@ declare(strict_types=1);
 
 namespace pvc\frmtr\range;
 
-use pvc\interfaces\frmtr\FrmtrInterface;
+use pvc\interfaces\frmtr\FrmtrGenericInterface;
 use pvc\interfaces\struct\range\RangeInterface;
 
 /**
@@ -17,30 +17,32 @@ use pvc\interfaces\struct\range\RangeInterface;
 class FrmtrRange
 {
     /**
-     * @var FrmtrInterface<int|float>
+     * @var FrmtrGenericInterface<int|float>
      */
-    protected FrmtrInterface $rangeElementFrmtr;
+    protected FrmtrGenericInterface $rangeElementFrmtr;
 
     /**
-     * @param FrmtrInterface<int|float> $rangeElementFrmtr
+     * @param  FrmtrGenericInterface<int|float>  $rangeElementFrmtr
      */
-    public function __construct(FrmtrInterface $rangeElementFrmtr)
+    public function __construct(FrmtrGenericInterface $rangeElementFrmtr)
     {
         $this->setRangeElementFrmtr($rangeElementFrmtr);
     }
 
     /**
-     * @return FrmtrInterface<int|float>
+     * @return FrmtrGenericInterface<int|float>
      */
-    public function getRangeElementFrmtr(): FrmtrInterface
+    public function getRangeElementFrmtr(): FrmtrGenericInterface
     {
         return $this->rangeElementFrmtr;
     }
 
     /**
-     * @param FrmtrInterface<int|float> $rangeElementFrmtr
+     * @param  FrmtrGenericInterface<int|float>  $rangeElementFrmtr
      */
-    public function setRangeElementFrmtr(FrmtrInterface $rangeElementFrmtr): void
+    public function setRangeElementFrmtr(
+        FrmtrGenericInterface $rangeElementFrmtr
+    ): void
     {
         $this->rangeElementFrmtr = $rangeElementFrmtr;
     }

@@ -7,29 +7,33 @@ declare (strict_types=1);
 
 namespace pvcTests\frmtr\range;
 
-use PHPUnit\Framework\Attributes\CoversMethod;
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use pvc\frmtr\range\FrmtrRange;
-use pvc\interfaces\frmtr\FrmtrInterface;
+use pvc\interfaces\frmtr\FrmtrGenericInterface;
 use pvc\interfaces\struct\range\RangeInterface;
 
+#[CoversClass(FrmtrRange::class)]
 class FrmtrRangeTest extends TestCase
 {
     protected FrmtrRange $formatter;
 
-    protected MockObject $rangeElementFormatter;
+    protected MockObject&FrmtrGenericInterface $rangeElementFormatter;
 
     public function setUp(): void
     {
-        $this->rangeElementFormatter = $this->createMock(FrmtrInterface::class);
+        $this->rangeElementFormatter = $this->createMock(
+            FrmtrGenericInterface::class
+        );
         $this->formatter = new FrmtrRange($this->rangeElementFormatter);
     }
 
     /**
      * testConstruct
      */
-    #[CoversMethod(FrmtrRange::class, '__construct')]
+    #[AllowMockObjectsWithoutExpectations]
     public function testConstruct(): void
     {
         self::assertInstanceOf(FrmtrRange::class, $this->formatter);
@@ -38,12 +42,10 @@ class FrmtrRangeTest extends TestCase
     /**
      * testSetGetRangeElementFormatter
      */
-    #[CoversMethod(FrmtrRange::class, 'getRangeElementFrmtr')]
-    #[CoversMethod(FrmtrRange::class, 'setRangeElementFrmtr')]
-
+    #[AllowMockObjectsWithoutExpectations]
     public function testSetGetRangeElementFormatter(): void
     {
-        $newElementFormatter = $this->createMock(FrmtrInterface::class);
+        $newElementFormatter = $this->createStub(FrmtrGenericInterface::class);
         $this->formatter->setRangeElementFrmtr($newElementFormatter);
         self::assertEquals($newElementFormatter, $this->formatter->getRangeElementFrmtr());
     }
@@ -51,7 +53,6 @@ class FrmtrRangeTest extends TestCase
     /**
      * testFormatWithDifferentMinMax
      */
-    #[CoversMethod(FrmtrRange::class, 'format')]
     public function testFormatWithDifferentMinMax(): void
     {
         $min = 3;
@@ -67,7 +68,6 @@ class FrmtrRangeTest extends TestCase
     /**
      * testFormatWithIdenticalMinMax
      */
-    #[CoversMethod(FrmtrRange::class, 'format')]
     public function testFormatWithIdenticalMinMax(): void
     {
         $min = 3;

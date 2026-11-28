@@ -1,0 +1,70 @@
+<?php
+
+namespace pvcTests\frmtr\array\array_flatteners;
+
+use PHPUnit\Framework\TestCase;
+use pvc\frmtr\array\array_flatteners\ArrayFlattenerJson;
+
+/**
+ * Class ArrayFrmtrJsonTest
+ *
+ * Unit tests for the flatten method in the ArrayFrmtrJson class.
+ */
+#[CoversClass(ArrayFrmtrJson::class)]
+class ArrayFlattenerJsonTest extends TestCase
+{
+    private ArrayFlattenerJson $arrayFrmtrJson;
+
+    protected function setUp(): void
+    {
+        $this->arrayFrmtrJson = new ArrayFlattenerJson();
+    }
+
+    /**
+     * Test that flatten correctly encodes a simple associative array.
+     */
+    public function testFlattenWithSimpleArray(): void
+    {
+        $input = ['key1' => 'value1', 'key2' => 'value2'];
+        $expected = '{"key1":"value1","key2":"value2"}';
+
+        $result = $this->arrayFrmtrJson->flatten($input);
+        $this->assertEquals($expected, $result);
+    }
+
+    /**
+     * Test that flatten handles an empty array correctly.
+     */
+    public function testFlattenWithEmptyArray(): void
+    {
+        $input = [];
+        $expected = '[]';
+
+        $result = $this->arrayFrmtrJson->flatten($input);
+        $this->assertEquals($expected, $result);
+    }
+
+    /**
+     * Test that flatten handles a nested array.
+     */
+    public function testFlattenWithNestedArray(): void
+    {
+        $input = ['key1' => ['subkey1' => 'subvalue1'], 'key2' => 'value2'];
+        $expected = '{"key1":{"subkey1":"subvalue1"},"key2":"value2"}';
+
+        $result = $this->arrayFrmtrJson->flatten($input);
+        $this->assertEquals($expected, $result);
+    }
+
+    /**
+     * Test that flatten handles special characters in the array values.
+     */
+    public function testFlattenWithSpecialCharacters(): void
+    {
+        $input = ['key1' => "value1\n", 'key2' => "value2\t"];
+        $expected = '{"key1":"value1\n","key2":"value2\t"}';
+
+        $result = $this->arrayFrmtrJson->flatten($input);
+        $this->assertEquals($expected, $result);
+    }
+}

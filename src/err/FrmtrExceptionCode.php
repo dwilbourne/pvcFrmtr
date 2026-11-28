@@ -4,8 +4,9 @@ declare(strict_types=1);
 
 namespace pvc\frmtr\err;
 
-use pvc\err\metadata\ExceptionType;
+use pvc\err\metadata\ErrorCategory;
 use pvc\err\metadata\Packages;
+use pvc\err\metadata\RetryPolicy;
 use pvc\err\metadata\Severity;
 use pvc\interfaces\err\XCodeInterface;
 
@@ -38,9 +39,15 @@ enum FrmtrExceptionCode: string implements XCodeInterface
         return Packages::PVC_FRMTR->value;
     }
 
-    public function exceptionType(): int
+    public function errorCategory(): int
     {
-        return ExceptionType::NotFound->value;
+        return match ($this) {
+            self::InvalidMinMaxFractionalDigitException => ErrorCategory::DomainLogic->value,
+            self::InvalidRoundingModeException => ErrorCategory::DomainLogic->value,
+            self::UndefinedMessageException => ErrorCategory::NotFound->value,
+            self::ArrayFlattenerException => ErrorCategory::DomainLogic->value,
+            self::NoFormatterForValueTypeException => ErrorCategory::NotFound->value,
+        };
     }
 
     /**
@@ -49,5 +56,10 @@ enum FrmtrExceptionCode: string implements XCodeInterface
     public function severity(): int
     {
         return Severity::ERROR->value;
+    }
+
+    public function retryPolicy(): int
+    {
+        return RetryPolicy::None->value;
     }
 }

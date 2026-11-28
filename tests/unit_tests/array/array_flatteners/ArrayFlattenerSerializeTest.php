@@ -2,10 +2,10 @@
 
 namespace pvcTests\frmtr\unit_tests\array\array_flatteners;
 
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use pvc\frmtr\array\array_flatteners\ArrayFlattenerSerialize;
 use pvc\frmtr\err\FrmtrException;
-use pvcTests\frmtr\array\array_flatteners\CoversClass;
 
 /**
  * Test class for ArrayFrmtrSerialize.
@@ -51,6 +51,7 @@ class ArrayFlattenerSerializeTest extends TestCase
      */
     public function testFlattenWithNestedArray(): void
     {
+        /** @var string[] $input */
         $input = ['key1' => ['subkey1' => 'subvalue1'], 'key2' => 'value2'];
         $expected
             = 'a:2:{s:4:"key1";a:1:{s:7:"subkey1";s:9:"subvalue1";}s:4:"key2";s:6:"value2";}';
@@ -80,6 +81,7 @@ class ArrayFlattenerSerializeTest extends TestCase
         $this->expectException(FrmtrException::class);
 
         $input = ['key1' => 'value1', 'key2' => 123];
+        /** @phpstan-ignore-next-line */
         $this->arrayFrmtrSerialize->flatten($input);
     }
 }

@@ -2,10 +2,10 @@
 
 namespace pvcTests\frmtr\unit_tests\array\array_flatteners;
 
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use pvc\frmtr\array\array_flatteners\ArrayFlattenerImplode;
 use pvc\frmtr\err\FrmtrException;
-use pvcTests\frmtr\array\array_flatteners\CoversClass;
 
 /**
  * Test class for ArrayFlattenerImplode.
@@ -53,6 +53,7 @@ class ArrayFlattenerImplodeTest extends TestCase
      */
     public function testFlattenWithNestedArray(): void
     {
+        /** @var string[] $input */
         $input = ['value1', ['value2', 'value3'], 'value4'];
         $expected = 'value1,value2,value3,value4';
 
@@ -67,6 +68,7 @@ class ArrayFlattenerImplodeTest extends TestCase
     {
         $this->arrayFlattener->setElementSeparator(';');
 
+        /** @var string[] $input */
         $input = ['value1', ['value2', 'value3'], 'value4'];
         $expected = 'value1;value2;value3;value4';
 
@@ -79,6 +81,7 @@ class ArrayFlattenerImplodeTest extends TestCase
      */
     public function testFlattenWithSpecialCharacters(): void
     {
+        /** @var string[] $input */
         $input = ["value\n1", "value\t2", "value3"];
         $expected = "value\n1,value\t2,value3";
 
@@ -94,6 +97,7 @@ class ArrayFlattenerImplodeTest extends TestCase
         $this->expectException(FrmtrException::class);
 
         $input = ['value1', 123, 'value3'];
+        /** @phpstan-ignore-next-line */
         $this->arrayFlattener->flatten($input);
     }
 }

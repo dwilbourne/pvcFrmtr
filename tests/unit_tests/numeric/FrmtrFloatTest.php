@@ -56,7 +56,6 @@ class FrmtrFloatTest extends TestCase
     public function testSetFractionalDigitsThrowsExceptionWithNegativeMinArgument(): void
     {
         self::expectException(FrmtrException::class);
-        /** @phpstan-ignore-next-line  */
         $this->formatter->setFractionalDigits(-2, 5);
     }
 
@@ -70,7 +69,6 @@ class FrmtrFloatTest extends TestCase
     ): void
     {
         self::expectException(FrmtrException::class);
-        /** @phpstan-ignore-next-line  */
         $this->formatter->setFractionalDigits(2, -5);
     }
 

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @author: Doug Wilbourne (dougwilbourne@gmail.com)
+ * @template DataType
  */
 declare (strict_types=1);
 
@@ -13,6 +13,7 @@ use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use pvc\frmtr\range\FrmtrRange;
 use pvc\interfaces\frmtr\FrmtrGenericInterface;
+use pvc\interfaces\html\attribute\DataType;
 use pvc\interfaces\struct\range\RangeInterface;
 
 #[CoversClass(FrmtrRange::class)]
@@ -20,6 +21,7 @@ class FrmtrRangeTest extends TestCase
 {
     protected FrmtrRange $formatter;
 
+    /** @var MockObject&FrmtrGenericInterface<DataType> */
     protected MockObject&FrmtrGenericInterface $rangeElementFormatter;
 
     public function setUp(): void

@@ -19,6 +19,9 @@
 			"pvcExamples\\frmtr\\": "examples/"
 		}
 	},
+	"scripts": {
+		"phpstan": "phpstan analyse"
+	},
 	"minimum-stability": "dev",
 	"require": {
 		"ext-intl": "*",

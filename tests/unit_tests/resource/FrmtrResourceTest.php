@@ -48,6 +48,8 @@ class FrmtrResourceTest extends TestCase
         /**
          * cannot mock a resource directly.  And due to the nature of the test,
          * we do not want to wrap the resource in an object (thereby changing its type)
+         *
+         * @var resource $stream
          */
         $stream = fopen('php://memory', 'r+');
         $this->assertEquals('stream', $this->frmtr->format($stream));

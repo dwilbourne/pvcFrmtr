@@ -6,6 +6,9 @@ use pvc\interfaces\intl\LocaleInterface;
 
 class ConditionalFrmtrs
 {
+    /**
+     * @var array<ConditionalFrmtr>
+     */
     protected array $conditionalFormatters = [];
 
     public function addConditionalFormatter(

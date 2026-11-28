@@ -36,8 +36,9 @@ class FrmtrMsg extends FrmtrAbstract implements FrmtrMsgInterface
      * format
      *
      * @param MsgInterface $value
+     *
      * @return string
-     * @throws NonExistentMessageException
+     * @throws FrmtrException
      */
     public function format($value): string
     {

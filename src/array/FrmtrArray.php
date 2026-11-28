@@ -28,7 +28,6 @@ class FrmtrArray extends FrmtrAbstract
     public function format($value): string
     {
         $result = [];
-        /** @phpstan-ignore-next-line */
         $this->conditionalFrmtrs->setLocale($this->locale);
 
         foreach ($value as $key => $val) {

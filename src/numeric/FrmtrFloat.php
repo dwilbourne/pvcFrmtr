@@ -16,8 +16,6 @@ use pvc\interfaces\struct\range\RangeInterface;
 
 /**
  * Class FrmtrFloat
- *
- * @extends FrmtrNumber<float>
  */
 class FrmtrFloat extends FrmtrNumber
 {
@@ -61,9 +59,11 @@ class FrmtrFloat extends FrmtrNumber
 
     /**
      * setMinFractionalDigits
-     * @param non-negative-int $minDigits
-     * @param non-negative-int $maxDigits
-     * @throws InvalidMinMaxFractionalDigitException
+     *
+     * @param  int  $minDigits
+     * @param  int  $maxDigits
+     *
+     * @throws FrmtrException
      */
 
     public function setFractionalDigits(int $minDigits, int $maxDigits): void

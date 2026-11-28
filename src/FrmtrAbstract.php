@@ -30,8 +30,6 @@ abstract class FrmtrAbstract implements FrmtrGenericInterface
 
     /**
      * setLocale
-     *
-     * @param  LocaleInterface  $locale
      */
     public function getLocale(): LocaleInterface
     {

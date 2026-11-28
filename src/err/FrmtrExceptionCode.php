@@ -50,7 +50,7 @@ enum FrmtrExceptionCode: string implements XCodeInterface
     }
 
     /**
-     * @return string
+     * @return int
      */
     public function severity(): int
     {

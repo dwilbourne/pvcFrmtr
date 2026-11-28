@@ -8,6 +8,10 @@ use pvc\interfaces\validator\ValTesterInterface;
 
 class ConditionalFrmtr
 {
+    /**
+     * @param  ValTesterInterface<mixed>  $valTester
+     * @param  FrmtrInterface  $frmtr
+     */
     public function __construct(
         protected ValTesterInterface $valTester,
         protected FrmtrInterface $frmtr,

@@ -37,7 +37,7 @@ class ArrayFlattenerSquareBracket extends ArrayFlattenerPhp
      * formatKeyValue
      *
      * @param  array-key  $key
-     * @param  string|array  $value
+     * @param  string|array<mixed>  $value
      * @param  string  $prefix
      *
      * @return void
@@ -57,6 +57,7 @@ class ArrayFlattenerSquareBracket extends ArrayFlattenerPhp
         $prefix .= $prefix ? '['.$key.']' : $key;
         if (is_array($value)) {
             foreach ($value as $subKey => $subValue) {
+                /** @var string|array<mixed> $subValue */
                 $this->formatKeyValue($subKey, $subValue, $prefix);
             }
         } else {

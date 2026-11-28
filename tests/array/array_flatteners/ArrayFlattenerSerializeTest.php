@@ -4,13 +4,14 @@ namespace pvcTests\frmtr\array\array_flatteners;
 
 use PHPUnit\Framework\TestCase;
 use pvc\frmtr\array\array_flatteners\ArrayFlattenerSerialize;
+use pvc\frmtr\err\FrmtrException;
 
 /**
  * Test class for ArrayFrmtrSerialize.
  *
  * Verifies the functionality of the flatten method, which serializes an array into a string.
  */
-#[CoversClass(ArrayFrmtrSerialize::class)]
+#[CoversClass(ArrayFlattenerSerialize::class)]
 class ArrayFlattenerSerializeTest extends TestCase
 {
     private ArrayFlattenerSerialize $arrayFrmtrSerialize;
@@ -68,5 +69,16 @@ class ArrayFlattenerSerializeTest extends TestCase
 
         $result = $this->arrayFrmtrSerialize->flatten($input);
         $this->assertEquals($expected, $result);
+    }
+
+    /**
+     * Test that flatten throws an exception when the array contains non-string values.
+     */
+    public function testFlattenWithNonStringValues(): void
+    {
+        $this->expectException(FrmtrException::class);
+
+        $input = ['key1' => 'value1', 'key2' => 123];
+        $this->arrayFrmtrSerialize->flatten($input);
     }
 }

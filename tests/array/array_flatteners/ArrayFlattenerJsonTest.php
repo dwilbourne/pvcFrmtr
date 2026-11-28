@@ -4,13 +4,14 @@ namespace pvcTests\frmtr\array\array_flatteners;
 
 use PHPUnit\Framework\TestCase;
 use pvc\frmtr\array\array_flatteners\ArrayFlattenerJson;
+use pvc\frmtr\err\FrmtrException;
 
 /**
  * Class ArrayFrmtrJsonTest
  *
  * Unit tests for the flatten method in the ArrayFrmtrJson class.
  */
-#[CoversClass(ArrayFrmtrJson::class)]
+#[CoversClass(ArrayFlattenerJson::class)]
 class ArrayFlattenerJsonTest extends TestCase
 {
     private ArrayFlattenerJson $arrayFrmtrJson;
@@ -66,5 +67,16 @@ class ArrayFlattenerJsonTest extends TestCase
 
         $result = $this->arrayFrmtrJson->flatten($input);
         $this->assertEquals($expected, $result);
+    }
+
+    /**
+     * Test that flatten throws an exception when the array contains non-string values.
+     */
+    public function testFlattenWithNonStringValues(): void
+    {
+        $this->expectException(FrmtrException::class);
+
+        $input = ['key1' => 'value1', 'key2' => 123];
+        $this->arrayFrmtrJson->flatten($input);
     }
 }

@@ -4,6 +4,7 @@ namespace pvcTests\frmtr\array\array_flatteners;
 
 use PHPUnit\Framework\TestCase;
 use pvc\frmtr\array\array_flatteners\ArrayFlattenerSquareBracket;
+use pvc\frmtr\err\FrmtrException;
 
 /**
  * Test class for ArrayFlattenerSquareBracket.
@@ -100,6 +101,28 @@ class ArrayFlattenerSquareBracketTest extends TestCase
 
         $result = $this->arrayFlattener->flatten($input);
         $this->assertEquals($expected, $result);
+    }
+
+    /**
+     * Test that flatten throws an exception when the array contains non-string values.
+     */
+    public function testFlattenWithNonStringValues(): void
+    {
+        $this->expectException(FrmtrException::class);
+
+        $input = ['key1' => 'value1', 'key2' => 123];
+        $this->arrayFlattener->flatten($input);
+    }
+
+    /**
+     * Test that flatten throws an exception when a nested array contains non-string values.
+     */
+    public function testFlattenWithNestedNonStringValues(): void
+    {
+        $this->expectException(FrmtrException::class);
+
+        $input = ['key1' => ['subkey' => 123]];
+        $this->arrayFlattener->flatten($input);
     }
 
 }

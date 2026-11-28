@@ -19,8 +19,6 @@
     <testsuites>
         <testsuite name="src_tests">
             <directory>tests*</directory>
-            <!-- this is an abstract class with methods shared by child classes for testing date/time formatting -->
-            <exclude>tests/date_time/FrmtrDateTimeTest.php</exclude>
         </testsuite>
     </testsuites>
 </phpunit>

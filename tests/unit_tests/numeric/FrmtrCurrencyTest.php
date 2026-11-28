@@ -4,7 +4,7 @@
  * @author: Doug Wilbourne (dougwilbourne@gmail.com)
  */
 
-namespace pvcTests\frmtr\numeric;
+namespace pvcTests\frmtr\unit_tests\numeric;
 
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;

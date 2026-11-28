@@ -10,10 +10,13 @@
         <include>
             <directory>src*</directory>
         </include>
+        <exclude>
+            <file>src/messages/FrmtrMessages.en.php</file>
+        </exclude>
     </source>
     <testsuites>
-        <testsuite name="src_tests">
-            <directory>tests*</directory>
+        <testsuite name="unit_tests">
+            <directory>tests/unit_tests*</directory>
         </testsuite>
     </testsuites>
 </phpunit>

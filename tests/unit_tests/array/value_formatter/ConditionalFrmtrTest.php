@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace pvcTests\frmtr\array\value_formatter;
+namespace pvcTests\frmtr\unit_tests\array\value_formatter;
 
 use PHPUnit\Framework\Attributes\CoversClass;
-use pvc\frmtr\array\value_formatter\ConditionalFrmtr;
 use PHPUnit\Framework\TestCase;
+use pvc\frmtr\array\value_formatter\ConditionalFrmtr;
 use pvc\interfaces\frmtr\FrmtrInterface;
 use pvc\interfaces\intl\LocaleInterface;
 use pvc\interfaces\validator\ValTesterInterface;

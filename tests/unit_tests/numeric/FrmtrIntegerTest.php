@@ -5,7 +5,7 @@
 
 declare(strict_types=1);
 
-namespace pvcTests\frmtr\numeric;
+namespace pvcTests\frmtr\unit_tests\numeric;
 
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;

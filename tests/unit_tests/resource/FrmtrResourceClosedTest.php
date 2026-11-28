@@ -1,6 +1,6 @@
 <?php
 
-namespace pvcTests\frmtr\resource;
+namespace pvcTests\frmtr\unit_tests\resource;
 
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\MockObject\MockObject;

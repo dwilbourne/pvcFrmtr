@@ -5,7 +5,7 @@
  */
 declare (strict_types=1);
 
-namespace pvcTests\frmtr\range;
+namespace pvcTests\frmtr\unit_tests\range;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\CoversClass;

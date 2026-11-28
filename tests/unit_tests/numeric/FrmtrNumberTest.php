@@ -6,11 +6,10 @@
 
 declare(strict_types=1);
 
-namespace pvcTests\frmtr\numeric;
+namespace pvcTests\frmtr\unit_tests\numeric;
 
 use NumberFormatter;
 use PHPUnit\Framework\Attributes\CoversClass;
-use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use pvc\frmtr\err\FrmtrException;
 use pvc\frmtr\numeric\FrmtrFloat;

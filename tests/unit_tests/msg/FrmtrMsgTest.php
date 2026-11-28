@@ -6,13 +6,13 @@
 
 declare(strict_types=1);
 
-namespace pvcTests\frmtr\msg;
+namespace pvcTests\frmtr\unit_tests\msg;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\MockObject\MockObject;
-use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
+use pvc\frmtr\err\FrmtrException;
 use pvc\frmtr\msg\FrmtrMsg;
 use pvc\interfaces\intl\LocaleInterface;
 use pvc\interfaces\msg\DomainCatalogInterface;
@@ -77,7 +77,7 @@ class FrmtrMsgTest extends TestCase
 
         $this->catalog->method('getMessage')->with('bad.id')->willReturn(null);
 
-        $this->expectException(\pvc\frmtr\err\FrmtrException::class);
+        $this->expectException(FrmtrException::class);
         $this->frmtr->format($msg);
     }
 

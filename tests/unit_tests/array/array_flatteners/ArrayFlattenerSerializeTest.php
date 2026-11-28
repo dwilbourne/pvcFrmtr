@@ -1,10 +1,11 @@
 <?php
 
-namespace pvcTests\frmtr\array\array_flatteners;
+namespace pvcTests\frmtr\unit_tests\array\array_flatteners;
 
 use PHPUnit\Framework\TestCase;
 use pvc\frmtr\array\array_flatteners\ArrayFlattenerSerialize;
 use pvc\frmtr\err\FrmtrException;
+use pvcTests\frmtr\array\array_flatteners\CoversClass;
 
 /**
  * Test class for ArrayFrmtrSerialize.

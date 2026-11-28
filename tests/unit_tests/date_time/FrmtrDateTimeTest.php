@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace pvcTests\frmtr\date_time;
+namespace pvcTests\frmtr\unit_tests\date_time;
 
 use DateTime;
 use DateTimeZone;
@@ -14,8 +14,6 @@ use pvc\interfaces\frmtr\date_time\CalendarType;
 use pvc\interfaces\frmtr\date_time\DateType;
 use pvc\interfaces\frmtr\date_time\TimeType;
 use pvc\intl\Locale;
-
-use function PHPUnit\Framework\assertNotFalse;
 
 #[CoversClass(FrmtrDateTime::class)]
 class FrmtrDateTimeTest extends TestCase

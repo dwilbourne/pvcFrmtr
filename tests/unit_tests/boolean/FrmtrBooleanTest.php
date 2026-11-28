@@ -5,7 +5,7 @@
 
 declare(strict_types=1);
 
-namespace pvcTests\frmtr\boolean;
+namespace pvcTests\frmtr\unit_tests\boolean;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\CoversClass;

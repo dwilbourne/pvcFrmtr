@@ -1,11 +1,11 @@
 <?php
 
-namespace pvcTests\frmtr\resource;
+namespace pvcTests\frmtr\unit_tests\resource;
 
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\MockObject\MockObject;
-use pvc\frmtr\resource\FrmtrResource;
 use PHPUnit\Framework\TestCase;
+use pvc\frmtr\resource\FrmtrResource;
 use pvc\interfaces\frmtr\msg\FrmtrMsgInterface;
 use pvc\interfaces\msg\MsgInterface;
 

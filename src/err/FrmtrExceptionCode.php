@@ -40,13 +40,7 @@ enum FrmtrExceptionCode: string implements XCodeInterface
 
     public function exceptionType(): int
     {
-        return match ($this) {
-            self::InvalidMinMaxFractionalDigitException => ExceptionType::NotFound->value,
-            self::InvalidRoundingModeException => ExceptionType::NotFound->value,
-            self::UndefinedMessageException => ExceptionType::NotFound->value,
-            self::ArrayFlattenerException => ExceptionType::NotFound->value,
-            self::NoFormatterForValueTypeException => ExceptionType::NotFound->value,
-        };
+        return ExceptionType::NotFound->value;
     }
 
     /**
@@ -54,12 +48,6 @@ enum FrmtrExceptionCode: string implements XCodeInterface
      */
     public function severity(): int
     {
-        return match ($this) {
-            self::InvalidMinMaxFractionalDigitException => Severity::ERROR->value,
-            self::InvalidRoundingModeException => Severity::ERROR->value,
-            self::UndefinedMessageException => Severity::ERROR->value,
-            self::ArrayFlattenerException => Severity::ERROR->value,
-            self::NoFormatterForValueTypeException => Severity::ERROR->value,
-        };
+        return Severity::ERROR->value;
     }
 }

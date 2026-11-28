@@ -6,7 +6,7 @@
         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/12.5/phpunit.xsd"
         displayDetailsOnPhpunitDeprecations="true"
         displayDetailsOnPhpunitNotices="true">
-    <source restrictNotices="true" restrictWarnings="true" ignoreIndirectDeprecations="true">
+    <source>
         <include>
             <directory>src*</directory>
         </include>
@@ -14,8 +14,6 @@
     <testsuites>
         <testsuite name="src_tests">
             <directory>tests*</directory>
-            <!-- this is an abstract class with methods shared by child classes for testing date/time formatting -->
-            <exclude>tests/date_time/FrmtrDateTimeTest.php</exclude>
         </testsuite>
     </testsuites>
 </phpunit>

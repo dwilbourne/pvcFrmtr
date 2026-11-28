@@ -12,11 +12,11 @@ use pvc\interfaces\err\XCodeInterface;
 
 enum FrmtrExceptionCode: string implements XCodeInterface
 {
-    case InvalidMinMaxFractionalDigitException = 'PVC_FRMTR_001';
-    case InvalidRoundingModeException = 'PVC_FRMTR_002';
-    case UndefinedMessageException = 'PVC_FRMTR_003';
-    case ArrayFlattenerException = 'PVC_FRMTR_004';
-    case NoFormatterForValueTypeException = 'PVC_FRMTR_005';
+    case InvalidMinMaxFractionalDigitException = 'InvalidMinMaxFractionalDigitException';
+    case InvalidRoundingModeException = 'InvalidRoundingModeException';
+    case UndefinedMessageException = 'UndefinedMessageException';
+    case ArrayFlattenerException = 'ArrayFlattenerException';
+    case NoFormatterForValueTypeException = 'NoFormatterForValueTypeException';
 
     public function code(): string
     {
